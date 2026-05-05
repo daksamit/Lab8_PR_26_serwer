@@ -17,19 +17,9 @@ app.use(express.static('public'));
 
 app.use(cors());
 
-mongoose.connect(config.databaseUrl, {
-    useNewUrlParser: true,
-    useCreateIndex: true,
-    useFindAndModify: false,
-    useUnifiedTopology: true
-}, (error) => {
-    if (error) {
-        console.error(error);
-    }
-    else {
-        console.info('Connect with database established');
-    }
-});
+mongoose.connect(config.databaseUrl)
+    .then(() => console.info('Connect with database established'))
+    .catch((error) => console.error(error));
 
 process.on('SIGINT', () => {
     mongoose.connection.close(function () {
